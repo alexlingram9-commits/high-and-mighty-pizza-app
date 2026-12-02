@@ -68,7 +68,7 @@ export default function HomeScreen() {
               onPress={() => router.push({ pathname: "/item/[id]", params: { id: item.id } })}
               style={styles.tile}
             >
-              <FoodArt emoji={item.emoji} accent={item.accent} width={168} height={104} rounded={radius.md} />
+              <FoodArt emoji={item.emoji} accent={item.accent} image={item.image} width={168} height={104} rounded={radius.md} />
               <AppText variant="heading">{item.name}</AppText>
               <AppText variant="muted">{item.badge}</AppText>
               <AppText variant="price">{formatMoney(item.priceCents)}</AppText>
@@ -87,7 +87,7 @@ export default function HomeScreen() {
                 onPress={() => router.push({ pathname: "/item/[id]", params: { id: item.id } })}
                 style={styles.tile}
               >
-                <FoodArt emoji={item.emoji} accent={item.accent} width={168} height={104} rounded={radius.md} />
+                <FoodArt emoji={item.emoji} accent={item.accent} image={item.image} width={168} height={104} rounded={radius.md} />
                 <AppText variant="heading" numberOfLines={2}>
                   {item.name}
                 </AppText>
@@ -108,7 +108,7 @@ export default function HomeScreen() {
                   onPress={() => router.push({ pathname: "/item/[id]", params: { id: item.id } })}
                   style={styles.savedRow}
                 >
-                  <FoodArt emoji={item.emoji} accent={item.accent} width={48} height={48} rounded={12} />
+                  <FoodArt emoji={item.emoji} accent={item.accent} image={item.image} width={48} height={48} rounded={12} />
                   <AppText variant="body" style={{ flex: 1 }}>
                     {item.name}
                   </AppText>

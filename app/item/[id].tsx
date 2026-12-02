@@ -128,7 +128,15 @@ function ItemEditor({
   return (
     <View testID="item-screen" style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
-        <FoodArt emoji={item.emoji} accent={item.accent} width="100%" height={220} rounded={0} showPlaceholder />
+        <FoodArt
+          emoji={item.emoji}
+          accent={item.accent}
+          image={item.image}
+          width="100%"
+          height={220}
+          rounded={0}
+          showPlaceholder={!item.image}
+        />
         <View style={styles.body}>
           <View style={styles.titleRow}>
             <View style={{ flex: 1, gap: 4 }}>

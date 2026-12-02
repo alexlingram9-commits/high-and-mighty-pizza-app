@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View, type ImageSourcePropType } from "react-native";
 
 import { AppText } from "@/components/AppText";
 import { colors, radius } from "@/theme";
@@ -10,6 +10,7 @@ export function FoodArt({
   height,
   rounded = radius.lg,
   showPlaceholder,
+  image,
 }: {
   emoji: string;
   accent: string;
@@ -17,7 +18,19 @@ export function FoodArt({
   height: number;
   rounded?: number;
   showPlaceholder?: boolean;
+  image?: ImageSourcePropType;
 }) {
+  if (image) {
+    return (
+      <Image
+        accessibilityIgnoresInvertColors
+        source={image}
+        resizeMode="cover"
+        style={{ width, height, borderRadius: rounded }}
+      />
+    );
+  }
+
   return (
     <View
       accessibilityElementsHidden
@@ -41,7 +54,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 12,
     bottom: 12,
-    backgroundColor: "rgba(28,18,12,0.72)",
+    backgroundColor: "rgba(35,31,32,0.72)",
     borderRadius: radius.pill,
     paddingHorizontal: 10,
     paddingVertical: 4,

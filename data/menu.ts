@@ -1,6 +1,22 @@
 import type { MenuCategory, MenuItem, MenuOption, MenuOptionGroup } from "../types";
 
 /**
+ * Photos supplied for the pies they match. Other items still use the emoji placeholder.
+ * These are not labeled as official restaurant photography.
+ */
+const photos = {
+  pepperoni: require("../assets/menu/pepperoni.png"),
+  cheese: require("../assets/menu/cheese.png"),
+  margherita: require("../assets/menu/margherita.png"),
+  hawaiian: require("../assets/menu/hawaiian.png"),
+  landOfPlenty: require("../assets/menu/land-of-plenty.png"),
+  bbqChicken: require("../assets/menu/bbq-chicken.png"),
+  bbqCombo: require("../assets/menu/bbq-combo.png"),
+  triTip: require("../assets/menu/tri-tip.png"),
+  spicyCowboy: require("../assets/menu/spicy-cowboy.png"),
+} as const;
+
+/**
  * MENU
  * ----
  * This is the only file you need to edit to change items and prices.
@@ -245,12 +261,14 @@ export const items: MenuItem[] = [
     priceSource: "both",
     featured: true,
     emoji: "🍕",
+    image: photos.pepperoni,
     accent: "#38A0B1",
     optionGroups: PIZZA_OPTIONS,
   },
   {
     id: "three-cheese",
     name: "3 Cheese",
+    image: photos.cheese,
     description: "Fresh mozzarella, mozzarella, parmesan and Romano cheeses.",
     categoryId: "classics",
     priceCents: 2000,
@@ -262,6 +280,7 @@ export const items: MenuItem[] = [
   {
     id: "margherita",
     name: "Margherita",
+    image: photos.margherita,
     description: "Fresh mozzarella and basil.",
     categoryId: "classics",
     priceCents: 2100,
@@ -275,6 +294,7 @@ export const items: MenuItem[] = [
   {
     id: "far-west-bbq-hawaiian",
     name: "Far West BBQ Hawaiian",
+    image: photos.hawaiian,
     description: "Smoked ham, fresh cut pineapple.",
     categoryId: "classics",
     priceCents: 2400,
@@ -287,6 +307,7 @@ export const items: MenuItem[] = [
   {
     id: "land-of-plenty",
     name: "Land of Plenty",
+    image: photos.landOfPlenty,
     description: "Black olives, bell pepper, tomatoes, mushrooms, garlic.",
     categoryId: "classics",
     priceCents: 2500,
@@ -310,6 +331,7 @@ export const items: MenuItem[] = [
   {
     id: "bbq-chicken",
     name: "BBQ Chicken",
+    image: photos.bbqChicken,
     description: "Real smoked chicken in house BBQ sauce with onions, cilantro, and garlic.",
     categoryId: "specials",
     priceCents: 2500,
@@ -346,6 +368,7 @@ export const items: MenuItem[] = [
   {
     id: "bbq-combo",
     name: "BBQ Combo",
+    image: photos.bbqCombo,
     description: "Hot link, brisket, onions, bell peppers, roasted tomatoes and garlic.",
     categoryId: "specials",
     priceCents: 2600,
@@ -357,6 +380,7 @@ export const items: MenuItem[] = [
   {
     id: "jalapeno-tri-tip",
     name: "Jalapeno Tri-Tip",
+    image: photos.triTip,
     description: "Real smoked tri-tip and jalapeno.",
     categoryId: "specials",
     priceCents: 2600,
@@ -369,6 +393,7 @@ export const items: MenuItem[] = [
   {
     id: "spicy-cowboy",
     name: "Spicy Cowboy",
+    image: photos.spicyCowboy,
     description: "Pepperoni, hot link, chorizo and cilantro.",
     categoryId: "specials",
     priceCents: 2600,

@@ -48,6 +48,8 @@ export type MenuItem = {
   featured?: boolean;
   badge?: string;
   emoji: string;
+  /** Photo for this item. Omit it and the emoji placeholder is used. */
+  image?: number;
   /** Background color for the photo placeholder. */
   accent: string;
 };

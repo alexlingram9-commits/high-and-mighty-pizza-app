@@ -19,7 +19,7 @@ When those pages disagreed, the live ordering page won, and the item screen says
 - The delivery fee ($3.99) is a sample. Their ordering page said **Pickup Only**.
 - Sales tax (9.75%) is Gilroy's combined rate from the California tax agency as of October 1, 2026. The total calls it an estimate.
 - The Cowboy Pizza Club on their website is "coming soon." The points in this app are a demo, not their official club.
-- The pictures are colored placeholders, not photos of their food. The app colors (cream, red, gold, teal, and near-black) come from the website's theme.
+- Nine pizzas use the photos added in `assets/menu/`. Everything else is still a colored placeholder. The app colors (cream, red, gold, teal, and near-black) come from the website's theme.
 
 Shop facts used in the app, all from those public pages:
 

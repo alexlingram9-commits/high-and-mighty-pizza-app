@@ -39,7 +39,7 @@ export function MenuCard({ item }: { item: MenuItem }) {
   return (
     <View style={styles.card}>
       <Pressable accessibilityRole="button" accessibilityLabel={item.name} onPress={open} style={styles.main}>
-        <FoodArt emoji={item.emoji} accent={item.accent} width={92} height={92} rounded={radius.md} />
+        <FoodArt emoji={item.emoji} accent={item.accent} image={item.image} width={92} height={92} rounded={radius.md} />
         <View style={styles.copy}>
           <View style={styles.titleRow}>
             <AppText variant="heading" style={styles.name}>

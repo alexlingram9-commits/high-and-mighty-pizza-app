@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
+import { PizzaBoxIcon } from "@/components/PizzaBoxIcon";
 import { useApp } from "@/context/AppState";
 import { colors } from "@/theme";
 
@@ -37,9 +38,7 @@ export default function TabLayout() {
         name="menu"
         options={{
           title: "Menu",
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? "restaurant" : "restaurant-outline"} color={tint(color)} size={23} />
-          ),
+          tabBarIcon: ({ color }) => <PizzaBoxIcon color={tint(color)} size={24} />,
         }}
       />
       <Tabs.Screen
