@@ -14,11 +14,13 @@ export default function MenuScreen() {
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((item) => {
-      if (categoryId !== "all" && item.categoryId !== categoryId) return false;
-      if (!q) return true;
-      return `${item.name} ${item.description}`.toLowerCase().includes(q);
-    });
+    return items
+      .filter((item) => {
+        if (categoryId !== "all" && item.categoryId !== categoryId) return false;
+        if (!q) return true;
+        return `${item.name} ${item.description}`.toLowerCase().includes(q);
+      })
+      .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
   }, [categoryId, query]);
 
   return (

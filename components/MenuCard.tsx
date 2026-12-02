@@ -36,10 +36,61 @@ export function MenuCard({ item }: { item: MenuItem }) {
     );
   };
 
+  if (item.image) {
+    return (
+      <View style={styles.photoCard}>
+        <Pressable accessibilityRole="button" accessibilityLabel={item.name} onPress={open}>
+          <FoodArt emoji={item.emoji} accent={item.accent} image={item.image} width="100%" height={190} rounded={0} />
+          <View style={styles.photoBody}>
+            <View style={styles.titleRow}>
+              <AppText variant="heading" style={styles.name}>
+                {item.name}
+              </AppText>
+              {item.badge ? (
+                <View style={styles.badge}>
+                  <AppText variant="small" style={styles.badgeText}>
+                    {item.badge}
+                  </AppText>
+                </View>
+              ) : null}
+            </View>
+            <AppText variant="muted" numberOfLines={2}>
+              {item.description}
+            </AppText>
+          </View>
+        </Pressable>
+        <View style={styles.photoFoot}>
+          <AppText variant="price">
+            {price.unlisted ? "Price not listed" : `${price.from ? "From " : ""}${formatMoney(price.cents)}`}
+          </AppText>
+          {orderable ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Add ${item.name}`}
+              onPress={quickAdd}
+              style={styles.add}
+            >
+              <Ionicons name="add" size={22} color={colors.white} />
+            </Pressable>
+          ) : null}
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={saved ? "Remove favorite" : "Save favorite"}
+          onPress={() => toggleFavorite(item.id)}
+          hitSlop={6}
+          style={styles.photoHeart}
+        >
+          <Ionicons name={saved ? "heart" : "heart-outline"} size={22} color={saved ? colors.tomato : colors.white} />
+        </Pressable>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.card}>
       <Pressable accessibilityRole="button" accessibilityLabel={item.name} onPress={open} style={styles.main}>
-        <FoodArt emoji={item.emoji} accent={item.accent} image={item.image} width={92} height={92} rounded={radius.md} />
+        <FoodArt emoji={item.emoji} accent={item.accent} width={92} height={92} rounded={radius.md} />
         <View style={styles.copy}>
           <View style={styles.titleRow}>
             <AppText variant="heading" style={styles.name}>
@@ -104,6 +155,33 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     backgroundColor: colors.tomato,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  photoCard: {
+    backgroundColor: colors.card,
+    borderRadius: radius.lg,
+    overflow: "hidden",
+    borderWidth: 1,
+    borderColor: colors.line,
+  },
+  photoBody: { paddingHorizontal: 14, paddingTop: 12, gap: 6 },
+  photoFoot: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 14,
+    paddingBottom: 12,
+    paddingTop: 8,
+  },
+  photoHeart: {
+    position: "absolute",
+    top: 10,
+    right: 10,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "rgba(35,31,32,0.45)",
     alignItems: "center",
     justifyContent: "center",
   },
