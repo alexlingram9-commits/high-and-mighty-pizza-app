@@ -1,22 +1,29 @@
+/**
+ * Colors taken from highandmightypizza.com (theme stylesheet, December 2026).
+ * Cream pages, red headings, gold highlights, teal labels, near-black panels.
+ */
 export const colors = {
-  bg: "#F6F0E6",
-  frame: "#E7D3BC",
-  ink: "#1C120C",
-  inkSoft: "#3A2A22",
-  card: "#FFFCF8",
-  tomato: "#C8321A",
-  tomatoDark: "#9B2412",
-  ember: "#E07A2F",
-  gold: "#E6A322",
-  goldSoft: "#F8E7C0",
-  sage: "#2F6B45",
-  sageSoft: "#E4F2E8",
-  muted: "#7A6A5C",
-  line: "#E6D9C8",
+  bg: "#F9F3E7",
+  frame: "#361206",
+  ink: "#231F20",
+  inkSoft: "#212322",
+  brown: "#361206",
+  card: "#FAF4D4",
+  cream: "#FAF4D4",
+  tomato: "#B02F00",
+  tomatoDark: "#E83300",
+  ember: "#CF5C36",
+  gold: "#FBA800",
+  goldSoft: "#feeecc",
+  sage: "#38A0B1",
+  sageSoft: "#FAF4D4",
+  muted: "#4F4C4D",
+  line: "#D3D2D2",
   white: "#FFFFFF",
-  danger: "#A32020",
-  dangerSoft: "#FDECEC",
-  info: "#2F5D73",
+  danger: "#E83300",
+  dangerSoft: "#feeecc",
+  info: "#38A0B1",
+  navy: "#032348",
 };
 
 export const space = {

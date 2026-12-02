@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -21,12 +21,18 @@ export default function CartScreen() {
   const app = useApp();
   const slots = upcomingSlots().slice(0, 16);
   const openNow = isOpen();
+  const defaultedTime = useRef(false);
 
   useEffect(() => {
-    if (openNow || app.timeMode !== "asap") return;
-    app.setTimeMode("scheduled");
-    if (!app.scheduledSlot && slots[0]) app.setScheduledSlot(slots[0].iso);
-  }, [app, openNow, slots]);
+    if (defaultedTime.current) return;
+    defaultedTime.current = true;
+    if (isOpen()) return;
+    if (app.timeMode === "asap") app.setTimeMode("scheduled");
+    if (!app.scheduledSlot) {
+      const first = upcomingSlots()[0];
+      if (first) app.setScheduledSlot(first.iso);
+    }
+  }, [app.scheduledSlot, app.setScheduledSlot, app.setTimeMode, app.timeMode]);
 
   return (
     <ScrollView testID="cart-screen" contentContainerStyle={[styles.page, { paddingTop: insets.top + 12 }]}>
@@ -120,6 +126,17 @@ export default function CartScreen() {
               </View>
             ))}
           </View>
+          {app.cashBack ? (
+            <View style={styles.cashBack}>
+              <View style={{ flex: 1, gap: 4 }}>
+                <AppText variant="heading">{app.cashBack.name}</AppText>
+                <AppText variant="muted">
+                  {formatMoney(app.cashBack.cents)} off the food · {app.cashBack.points.toLocaleString("en-US")} points
+                </AppText>
+              </View>
+              <Button small tone="ghost" label="Remove" onPress={app.clearCashBack} />
+            </View>
+          ) : null}
           <Summary quote={app.quote} fulfillment={app.fulfillment} signedIn={Boolean(app.user)} />
           <Button label={`Checkout · ${formatMoney(app.quote.totalCents)}`} onPress={() => router.push("/checkout")} />
         </>
@@ -160,4 +177,12 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   lineSide: { alignItems: "flex-end", gap: 8 },
+  cashBack: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: colors.goldSoft,
+    borderRadius: radius.lg,
+    padding: 14,
+  },
 });

@@ -23,6 +23,9 @@ export function Summary({
       {quote.rewardSavingsCents > 0 ? (
         <Row label="Rewards" value={`-${formatMoney(quote.rewardSavingsCents)}`} accent />
       ) : null}
+      {quote.cashBackCents > 0 ? (
+        <Row label="Cash back" value={`-${formatMoney(quote.cashBackCents)}`} accent />
+      ) : null}
       {fulfillment === "delivery" ? (
         <Row
           label={store.deliveryFeeIsSample ? "Delivery (sample)" : "Delivery"}

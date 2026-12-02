@@ -11,15 +11,21 @@ export const POINTS_PER_DOLLAR = 10;
 
 export const REWARDS_PROGRAM_NAME = "Cowboy Pizza Club";
 
+/** $1 off costs 1,000 points. The biggest reward is $20 off for 20,000 points. */
+export const CASH_BACK_POINTS_PER_DOLLAR = 1000;
+export const MAX_CASH_BACK_CENTS = 2000;
+
 export type Reward = {
   id: string;
   name: string;
   detail: string;
   points: number;
-  /** Menu item ids the guest can take when they redeem. */
+  /** Menu item ids the guest can take when they redeem. Empty for cash back. */
   itemIds: string[];
   /** Used when the menu item has sizes. Omit to use the item's first size. */
   sizeId?: string;
+  /** Dollars taken off the food total, in cents. Never above MAX_CASH_BACK_CENTS. */
+  cashBackCents?: number;
 };
 
 export const rewards: Reward[] = [
@@ -66,6 +72,30 @@ export const rewards: Reward[] = [
       "land-of-plenty",
       "urban-cowboy",
     ],
+  },
+  {
+    id: "cash-5",
+    name: "$5 off",
+    detail: "Cash back on this order. 1,000 points is $1 off.",
+    points: 5000,
+    itemIds: [],
+    cashBackCents: 500,
+  },
+  {
+    id: "cash-10",
+    name: "$10 off",
+    detail: "Cash back on this order. One reward per order, and it does not stack.",
+    points: 10000,
+    itemIds: [],
+    cashBackCents: 1000,
+  },
+  {
+    id: "cash-20",
+    name: "$20 off",
+    detail: "The biggest cash-back reward: $20 off for 20,000 points. Nothing higher.",
+    points: 20000,
+    itemIds: [],
+    cashBackCents: 2000,
   },
 ];
 

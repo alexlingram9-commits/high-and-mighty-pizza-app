@@ -8,6 +8,7 @@ import { FoodArt } from "@/components/FoodArt";
 import { StoreCard } from "@/components/StoreCard";
 import { useApp } from "@/context/AppState";
 import { getItem, items } from "@/data/menu";
+import { hoursLabel, isOpen } from "@/lib/hours";
 import { formatMoney, formatPoints } from "@/lib/money";
 import { displayPrice } from "@/lib/pricing";
 import { colors, radius } from "@/theme";
@@ -15,6 +16,7 @@ import { colors, radius } from "@/theme";
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { user, points, favorites } = useApp();
+  const open = isOpen();
   const deals = items.filter((item) => item.categoryId === "deals");
   const featured = items.filter((item) => item.featured && item.categoryId !== "deals");
   const saved = favorites.map((id) => getItem(id)).filter((item) => item !== undefined);
@@ -36,6 +38,12 @@ export default function HomeScreen() {
               {user ? `${formatPoints(points)} pts` : "Join rewards"}
             </AppText>
           </Pressable>
+        </View>
+
+        <View style={[styles.hours, open ? styles.hoursOpen : styles.hoursClosed]}>
+          <AppText variant="small" style={styles.hoursText}>
+            {hoursLabel()}
+          </AppText>
         </View>
 
         <View style={styles.hero}>
@@ -122,6 +130,10 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 12 },
   points: { backgroundColor: colors.ink, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 8 },
   pointsText: { color: colors.white, fontFamily: "Outfit_700Bold" },
+  hours: { alignSelf: "flex-start", borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6 },
+  hoursOpen: { backgroundColor: colors.sage },
+  hoursClosed: { backgroundColor: colors.tomato },
+  hoursText: { color: colors.white, fontFamily: "Outfit_700Bold" },
   hero: {
     backgroundColor: colors.ink,
     borderRadius: 28,
@@ -129,7 +141,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   heroTitle: { color: colors.white },
-  heroCopy: { color: "#F3E6D4" },
+  heroCopy: { color: colors.cream },
   row: { gap: 12, paddingRight: 8 },
   tile: {
     width: 180,

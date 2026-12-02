@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   copy: { flex: 1, gap: 4 },
   titleRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, alignItems: "center" },
   name: { flexShrink: 1 },
-  badge: { backgroundColor: colors.goldSoft, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
+  badge: { backgroundColor: colors.gold, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
   badgeText: { color: colors.inkSoft, fontSize: 12 },
   side: { alignItems: "center", justifyContent: "space-between" },
   iconButton: { width: 36, height: 36, alignItems: "center", justifyContent: "center" },

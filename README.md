@@ -19,7 +19,7 @@ When those pages disagreed, the live ordering page won, and the item screen says
 - The delivery fee ($3.99) is a sample. Their ordering page said **Pickup Only**.
 - Sales tax (9.75%) is Gilroy's combined rate from the California tax agency as of October 1, 2026. The total calls it an estimate.
 - The Cowboy Pizza Club on their website is "coming soon." The points in this app are a demo, not their official club.
-- The pictures are colored placeholders, not photos of their food.
+- The pictures are colored placeholders, not photos of their food. The app colors (cream, red, gold, teal, and near-black) come from the website's theme.
 
 Shop facts used in the app, all from those public pages:
 
@@ -69,7 +69,7 @@ Bottom tabs: **Home**, **Menu**, **Order**, **Rewards**, **Account**.
 - Check out with the **demo card**. Nothing is charged. `4242 4242 4242 4242` succeeds. `4000 0000 0000 0002` shows a decline. Any future expiration and any 3-digit CVC work.
 - After you pay, the order screen moves from **Received** to **Preparing** to **Ready** on a short timer so you can see it. A real kitchen would send those updates from a server. Close the app and open the order again: the step is remembered from the time you placed it.
 - Create an account on the Account tab. It stays on the phone only. Sign in before you pay if you want points.
-- You earn **10 points per $1** of food, before tax and delivery. The Rewards tab shows your balance, a bar toward the next reward, a catalog (free soda, ambrosia, garlic cheese bread, kids pizza, classic pizza), and a history.
+- You earn **10 points per $1** of food, before tax and delivery. The Rewards tab shows your balance, a bar toward the next reward, free food, and cash back. Cash back is **$1 off per 1,000 points**, and the biggest reward is **$20 off for 20,000 points**. One cash-back reward per order. There is also a points history.
 - Redeeming a reward puts that item in the cart for free and holds the points until you place the order. Removing it gives the points back.
 - Hearts save favorites. Past orders have a **Reorder** button, priced from today's menu.
 - Home and Account show the address, hours, and buttons for call, map, and the website.
@@ -137,7 +137,7 @@ Roughly:
 5. `eas submit` sends the build to App Store Connect and Play Console. Apple reviews every new app. The first review often takes a few days. Google reviews too.
 6. After it is approved, you can ship small JavaScript fixes with `eas update` without a full store review. Native changes (new Expo SDK, new permissions) still need a new build.
 
-The icon and splash in `assets/images/` are still the Expo starter images. Replace them with your own artwork before you submit.
+The icon and splash in `assets/images/` are a simple pizza mark made for this app. Swap in the restaurant's own logo before you submit if they have one.
 
 ## Project map
 

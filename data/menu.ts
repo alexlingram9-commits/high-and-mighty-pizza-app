@@ -180,7 +180,7 @@ export const items: MenuItem[] = [
     badge: "Mon–Wed",
     featured: true,
     emoji: "⭐",
-    accent: "#E6A322",
+    accent: "#B02F00",
     optionGroups: [
       {
         id: "topping",
@@ -210,7 +210,7 @@ export const items: MenuItem[] = [
     badge: "Mon–Wed",
     featured: true,
     emoji: "⭐",
-    accent: "#C8321A",
+    accent: "#FBA800",
     optionGroups: [
       {
         id: "pizza-1",
@@ -245,7 +245,7 @@ export const items: MenuItem[] = [
     priceSource: "both",
     featured: true,
     emoji: "🍕",
-    accent: "#C8321A",
+    accent: "#38A0B1",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -256,7 +256,7 @@ export const items: MenuItem[] = [
     priceCents: 2000,
     priceSource: "both",
     emoji: "🧀",
-    accent: "#E6A322",
+    accent: "#CF5C36",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -269,7 +269,7 @@ export const items: MenuItem[] = [
     priceNote:
       "The website spells this Margarita and lists $20. The live ordering page lists Margherita at $21.",
     emoji: "🌿",
-    accent: "#3F6B4A",
+    accent: "#361206",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -281,7 +281,7 @@ export const items: MenuItem[] = [
     priceSource: "both",
     featured: true,
     emoji: "🍍",
-    accent: "#E07A2F",
+    accent: "#032348",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -293,7 +293,7 @@ export const items: MenuItem[] = [
     priceSource: "toast",
     priceNote: "The website menu lists $24. The live ordering page listed $25.",
     emoji: "🍕",
-    accent: "#3E6B4F",
+    accent: "#E83300",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -304,7 +304,7 @@ export const items: MenuItem[] = [
     priceCents: 2600,
     priceSource: "toast",
     emoji: "🍕",
-    accent: "#8C3A1E",
+    accent: "#212322",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -316,7 +316,7 @@ export const items: MenuItem[] = [
     priceSource: "both",
     featured: true,
     emoji: "🔥",
-    accent: "#B45309",
+    accent: "#B02F00",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -328,7 +328,7 @@ export const items: MenuItem[] = [
     priceCents: 2500,
     priceSource: "both",
     emoji: "🌿",
-    accent: "#3F6212",
+    accent: "#FBA800",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -340,7 +340,7 @@ export const items: MenuItem[] = [
     priceSource: "toast",
     badge: "Seasonal",
     emoji: "🍂",
-    accent: "#D97706",
+    accent: "#38A0B1",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -351,7 +351,7 @@ export const items: MenuItem[] = [
     priceCents: 2600,
     priceSource: "both",
     emoji: "🔥",
-    accent: "#9A3412",
+    accent: "#CF5C36",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -363,7 +363,7 @@ export const items: MenuItem[] = [
     priceSource: "both",
     featured: true,
     emoji: "🥩",
-    accent: "#7F1D1D",
+    accent: "#361206",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -375,7 +375,7 @@ export const items: MenuItem[] = [
     priceSource: "both",
     featured: true,
     emoji: "🌶️",
-    accent: "#BE123C",
+    accent: "#032348",
     optionGroups: PIZZA_OPTIONS,
   },
   {
@@ -387,7 +387,7 @@ export const items: MenuItem[] = [
     priceCents: 1200,
     priceSource: "both",
     emoji: "🧀",
-    accent: "#E07A2F",
+    accent: "#E83300",
     sizes: [
       { id: "12", name: "12 inch", priceCents: 1900 },
       { id: "kids", name: "Kids", priceCents: 1200 },
@@ -405,7 +405,7 @@ export const items: MenuItem[] = [
     priceNote: "No price was listed. Set priceCents in data/menu.ts to make this orderable.",
     orderable: false,
     emoji: "🍕",
-    accent: "#6B5E53",
+    accent: "#212322",
   },
   {
     id: "ambrosia",
@@ -415,7 +415,7 @@ export const items: MenuItem[] = [
     priceCents: 400,
     priceSource: "both",
     emoji: "🍨",
-    accent: "#F0C36B",
+    accent: "#B02F00",
     sizes: [
       { id: "regular", name: "Regular", priceCents: 400 },
       { id: "pint", name: "Pint", priceCents: 1200 },
@@ -429,7 +429,7 @@ export const items: MenuItem[] = [
     priceCents: 1200,
     priceSource: "both",
     emoji: "🥗",
-    accent: "#3E6B4F",
+    accent: "#FBA800",
   },
   {
     id: "caprese-salad",
@@ -439,7 +439,7 @@ export const items: MenuItem[] = [
     priceCents: 1300,
     priceSource: "both",
     emoji: "🥗",
-    accent: "#C8321A",
+    accent: "#38A0B1",
   },
   {
     id: "caprese-plate",
@@ -449,7 +449,7 @@ export const items: MenuItem[] = [
     priceCents: 1000,
     priceSource: "both",
     emoji: "🥗",
-    accent: "#BE123C",
+    accent: "#CF5C36",
   },
   {
     id: "garlic-cheese-bread",
@@ -459,7 +459,7 @@ export const items: MenuItem[] = [
     priceCents: 700,
     priceSource: "toast",
     emoji: "🍞",
-    accent: "#E6A322",
+    accent: "#361206",
   },
   {
     id: "fancy-legs",
@@ -470,7 +470,7 @@ export const items: MenuItem[] = [
     priceCents: 1500,
     priceSource: "toast",
     emoji: "🍗",
-    accent: "#C2410C",
+    accent: "#032348",
     optionGroups: [FANCY_LEGS_SAUCE],
   },
   {
@@ -482,7 +482,7 @@ export const items: MenuItem[] = [
     priceSource: "toast",
     badge: "Special",
     emoji: "🥣",
-    accent: "#D97706",
+    accent: "#E83300",
   },
   {
     id: "side-ranch",
@@ -492,7 +492,7 @@ export const items: MenuItem[] = [
     priceCents: 50,
     priceSource: "toast",
     emoji: "🥫",
-    accent: "#F5E6C8",
+    accent: "#212322",
   },
   {
     id: "side-marinara",
@@ -502,7 +502,7 @@ export const items: MenuItem[] = [
     priceCents: 100,
     priceSource: "toast",
     emoji: "🥫",
-    accent: "#C8321A",
+    accent: "#B02F00",
   },
   {
     id: "side-bbq-drizzle",
@@ -512,7 +512,7 @@ export const items: MenuItem[] = [
     priceCents: 100,
     priceSource: "toast",
     emoji: "🥫",
-    accent: "#9A3412",
+    accent: "#FBA800",
   },
   {
     id: "bbq-pasta-brisket",
@@ -522,7 +522,7 @@ export const items: MenuItem[] = [
     priceCents: 1600,
     priceSource: "toast",
     emoji: "🍝",
-    accent: "#9A3412",
+    accent: "#38A0B1",
   },
   {
     id: "red-sauce-pasta",
@@ -532,7 +532,7 @@ export const items: MenuItem[] = [
     priceCents: 1400,
     priceSource: "toast",
     emoji: "🍝",
-    accent: "#C8321A",
+    accent: "#CF5C36",
   },
   {
     id: "pesto-pasta-bacon",
@@ -542,7 +542,7 @@ export const items: MenuItem[] = [
     priceCents: 1600,
     priceSource: "toast",
     emoji: "🍝",
-    accent: "#3F6212",
+    accent: "#361206",
   },
   {
     id: "alfredo-pasta-chicken",
@@ -552,7 +552,7 @@ export const items: MenuItem[] = [
     priceCents: 1600,
     priceSource: "toast",
     emoji: "🍝",
-    accent: "#E6C07B",
+    accent: "#032348",
   },
   {
     id: "pepsi",
@@ -562,7 +562,7 @@ export const items: MenuItem[] = [
     priceCents: 300,
     priceSource: "both",
     emoji: "🥤",
-    accent: "#1D4E89",
+    accent: "#E83300",
   },
   {
     id: "diet-pepsi",
@@ -572,7 +572,7 @@ export const items: MenuItem[] = [
     priceCents: 300,
     priceSource: "both",
     emoji: "🥤",
-    accent: "#245C78",
+    accent: "#212322",
   },
   {
     id: "sprite",
@@ -582,7 +582,7 @@ export const items: MenuItem[] = [
     priceCents: 300,
     priceSource: "both",
     emoji: "🥤",
-    accent: "#3F8F4E",
+    accent: "#B02F00",
   },
   {
     id: "orange-soda",
@@ -592,7 +592,7 @@ export const items: MenuItem[] = [
     priceCents: 300,
     priceSource: "both",
     emoji: "🥤",
-    accent: "#E07A2F",
+    accent: "#FBA800",
   },
   {
     id: "dr-pepper",
@@ -602,7 +602,7 @@ export const items: MenuItem[] = [
     priceCents: 300,
     priceSource: "both",
     emoji: "🥤",
-    accent: "#7F1D1D",
+    accent: "#38A0B1",
   },
   {
     id: "root-beer",
@@ -612,7 +612,7 @@ export const items: MenuItem[] = [
     priceCents: 500,
     priceSource: "both",
     emoji: "🍺",
-    accent: "#6B3E26",
+    accent: "#CF5C36",
   },
   {
     id: "bottled-water",
@@ -622,7 +622,7 @@ export const items: MenuItem[] = [
     priceCents: 300,
     priceSource: "toast",
     emoji: "💧",
-    accent: "#5B8FA8",
+    accent: "#361206",
   },
   {
     id: "san-pelligrino",
@@ -632,7 +632,7 @@ export const items: MenuItem[] = [
     priceCents: 400,
     priceSource: "both",
     emoji: "🫧",
-    accent: "#2F5D73",
+    accent: "#032348",
   },
   {
     id: "martinelli",
@@ -642,7 +642,7 @@ export const items: MenuItem[] = [
     priceCents: 400,
     priceSource: "both",
     emoji: "🧃",
-    accent: "#C4A35A",
+    accent: "#E83300",
   },
   {
     id: "fountain-craft-soda",
@@ -652,7 +652,7 @@ export const items: MenuItem[] = [
     priceCents: 400,
     priceSource: "toast",
     emoji: "🥤",
-    accent: "#7C3A6A",
+    accent: "#212322",
   },
   {
     id: "iced-tea",
@@ -662,7 +662,7 @@ export const items: MenuItem[] = [
     priceCents: 400,
     priceSource: "toast",
     emoji: "🧋",
-    accent: "#A16207",
+    accent: "#B02F00",
   },
   {
     id: "lemonade",
@@ -672,7 +672,7 @@ export const items: MenuItem[] = [
     priceCents: 400,
     priceSource: "toast",
     emoji: "🍋",
-    accent: "#F0C36B",
+    accent: "#FBA800",
   },
 ];
 

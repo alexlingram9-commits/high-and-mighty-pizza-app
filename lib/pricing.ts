@@ -1,10 +1,12 @@
-import { pointsForSpend } from "../data/rewards";
+import { MAX_CASH_BACK_CENTS, pointsForSpend } from "../data/rewards";
 import { store } from "../data/store";
 import type { CartLine, Fulfillment, LineSelection, MenuItem, MenuOption, MenuOptionGroup } from "../types";
 
 export type Quote = {
   foodMenuCents: number;
   rewardSavingsCents: number;
+  /** Dollars taken off by cash back. Never more than the food total or $20. */
+  cashBackCents: number;
   foodChargeCents: number;
   deliveryFeeCents: number;
   taxCents: number;
@@ -131,15 +133,22 @@ export function taxOnCents(taxableCents: number, rate = store.taxRate): number {
   return Math.round(taxableCents * rate);
 }
 
-export function quoteCart(lines: CartLine[], fulfillment: Fulfillment): Quote {
+export function quoteCart(lines: CartLine[], fulfillment: Fulfillment, requestedCashBackCents = 0): Quote {
   const foodMenuCents = lines.reduce((sum, line) => sum + line.compareAtCents * line.quantity, 0);
-  const foodChargeCents = lines.reduce((sum, line) => sum + line.unitPriceCents * line.quantity, 0);
+  const foodBeforeCashBack = lines.reduce((sum, line) => sum + line.unitPriceCents * line.quantity, 0);
+  const cashBackCents = Math.min(
+    Math.max(0, requestedCashBackCents),
+    foodBeforeCashBack,
+    MAX_CASH_BACK_CENTS,
+  );
+  const foodChargeCents = foodBeforeCashBack - cashBackCents;
   const deliveryFeeCents =
     fulfillment === "delivery" && store.deliveryOffered ? store.deliveryFeeCents : 0;
   const taxCents = taxOnCents(foodChargeCents);
   return {
     foodMenuCents,
-    rewardSavingsCents: foodMenuCents - foodChargeCents,
+    rewardSavingsCents: foodMenuCents - foodBeforeCashBack,
+    cashBackCents,
     foodChargeCents,
     deliveryFeeCents,
     taxCents,

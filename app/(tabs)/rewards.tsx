@@ -14,7 +14,8 @@ import { colors, radius } from "@/theme";
 
 export default function RewardsScreen() {
   const insets = useSafeAreaInsets();
-  const { user, points, availablePoints, pointsHistory, redeem } = useApp();
+  const { user, points, availablePoints, pointsHistory, redeem, cashBack } = useApp();
+  const appCash = cashBack ?? { rewardId: "" };
   const target = nextRewardTarget(availablePoints);
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -24,12 +25,13 @@ export default function RewardsScreen() {
       <AppText variant="title">Rewards</AppText>
       <AppText variant="muted">
         A demo points club for this app. The restaurant's website says the Cowboy Pizza Club is coming soon, so these
-        rates are not official. You earn {POINTS_PER_DOLLAR} points per $1 of food, before tax and delivery.
+        rates are not official. You earn {POINTS_PER_DOLLAR} points per $1 of food. Cash back is $1 off per 1,000 points,
+        and it stops at $20 off.
       </AppText>
 
       {user ? (
         <View style={styles.balance}>
-          <AppText variant="muted" style={{ color: "#F3E6D4" }}>
+          <AppText variant="muted" style={{ color: colors.cream }}>
             {user.name.split(" ")[0]}'s balance
           </AppText>
           <AppText variant="display" style={styles.balanceNumber}>
@@ -46,7 +48,7 @@ export default function RewardsScreen() {
           <View style={styles.track}>
             <View style={[styles.fill, { width: `${Math.round(target.progress * 100)}%` }]} />
           </View>
-          <AppText variant="small" style={{ color: "#F3E6D4" }}>
+          <AppText variant="small" style={{ color: colors.cream }}>
             {target.reward
               ? `${formatPoints(target.remaining)} points to ${target.reward.name.toLowerCase()}`
               : "You can redeem any reward."}
@@ -60,8 +62,43 @@ export default function RewardsScreen() {
         </View>
       )}
 
-      <AppText variant="heading">Catalog</AppText>
-      {rewards.map((reward) => {
+      <AppText variant="heading">Cash back</AppText>
+      <AppText variant="muted">One cash-back reward per order. It comes off the food total, not tax or delivery.</AppText>
+      {rewards.filter((reward) => reward.cashBackCents).map((reward) => {
+        const can = Boolean(user) && availablePoints + (cashBack?.points ?? 0) >= reward.points;
+        return (
+          <View key={reward.id} style={styles.reward}>
+            <View style={styles.rewardTop}>
+              <View style={{ flex: 1, gap: 4 }}>
+                <AppText variant="heading">{reward.name}</AppText>
+                <AppText variant="muted">{reward.detail}</AppText>
+              </View>
+              <AppText variant="price">{formatPoints(reward.points)} pts</AppText>
+            </View>
+            <Button
+              small
+              tone={appCash.rewardId === reward.id ? "dark" : "primary"}
+              label={
+                appCash.rewardId === reward.id
+                  ? "Applied"
+                  : user
+                    ? can
+                      ? "Apply to order"
+                      : "Not enough points"
+                    : "Sign in to redeem"
+              }
+              disabled={!can || appCash.rewardId === reward.id}
+              onPress={() => {
+                const result = redeem(reward.id);
+                if (result.ok) router.navigate("/(tabs)/cart");
+              }}
+            />
+          </View>
+        );
+      })}
+
+      <AppText variant="heading">Free food</AppText>
+      {rewards.filter((reward) => !reward.cashBackCents).map((reward) => {
         const can = Boolean(user) && availablePoints >= reward.points;
         const open = openId === reward.id;
         return (
@@ -142,8 +179,8 @@ const styles = StyleSheet.create({
   page: { paddingHorizontal: 20, paddingBottom: 36, gap: 12 },
   balance: { backgroundColor: colors.ink, borderRadius: 28, padding: 20, gap: 6 },
   balanceNumber: { color: colors.white },
-  balanceLabel: { color: "#F3E6D4" },
-  track: { height: 12, borderRadius: radius.pill, backgroundColor: "#3A2A22", overflow: "hidden", marginTop: 8 },
+  balanceLabel: { color: colors.cream },
+  track: { height: 12, borderRadius: radius.pill, backgroundColor: colors.brown, overflow: "hidden", marginTop: 8 },
   fill: { height: "100%", backgroundColor: colors.gold, borderRadius: radius.pill },
   guest: {
     backgroundColor: colors.card,

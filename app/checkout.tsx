@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderStyle: "dashed",
     borderColor: colors.ember,
-    backgroundColor: "#FFF8EE",
+    backgroundColor: colors.goldSoft,
     borderRadius: radius.lg,
     padding: 16,
     gap: 10,

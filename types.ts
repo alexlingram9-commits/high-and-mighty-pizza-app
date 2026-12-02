@@ -102,6 +102,7 @@ export type Order = {
   kitchenNote?: string;
   foodMenuCents: number;
   rewardSavingsCents: number;
+  cashBackCents?: number;
   foodChargeCents: number;
   deliveryFeeCents: number;
   taxCents: number;
@@ -114,6 +115,13 @@ export type Order = {
     transactionId: string;
     last4: string;
   };
+};
+
+export type CashBack = {
+  rewardId: string;
+  name: string;
+  cents: number;
+  points: number;
 };
 
 export type PointsEvent = {

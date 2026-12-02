@@ -10,7 +10,7 @@ import {
 } from "react";
 
 import { getItem } from "@/data/menu";
-import { rewards } from "@/data/rewards";
+import { MAX_CASH_BACK_CENTS, rewards } from "@/data/rewards";
 import { store } from "@/data/store";
 import { isOpen, hoursLabel } from "@/lib/hours";
 import { makeId } from "@/lib/ids";
@@ -19,6 +19,7 @@ import { hashPassword } from "@/lib/password";
 import { paymentProvider, type CardInput } from "@/lib/payments";
 import type {
   CartLine,
+  CashBack,
   Fulfillment,
   LineSelection,
   Order,
@@ -40,6 +41,7 @@ type AppData = {
   scheduledSlot: string | null;
   deliveryStreet: string;
   deliveryNotes: string;
+  cashBack: CashBack | null;
 };
 
 type Persisted = AppData & { version: 1 };
@@ -55,6 +57,7 @@ const emptyData: AppData = {
   scheduledSlot: null,
   deliveryStreet: "",
   deliveryNotes: "",
+  cashBack: null,
 };
 
 export type ActionResult = { ok: true } | { ok: false; message: string };
@@ -104,7 +107,9 @@ type AppContextValue = {
   updateLine: (lineId: string, line: Omit<CartLine, "lineId">) => void;
   updateQty: (lineId: string, quantity: number) => void;
   removeLine: (lineId: string) => void;
-  redeem: (rewardId: string, itemId: string) => ActionResult;
+  cashBack: CashBack | null;
+  clearCashBack: () => void;
+  redeem: (rewardId: string, itemId?: string) => ActionResult;
   placeOrder: (input: PlaceOrderInput) => Promise<PlaceOrderResult>;
   reorder: (orderId: string) => ActionResult;
 };
@@ -116,12 +121,13 @@ function currentUser(data: AppData): StoredUser | null {
   return data.users.find((user) => user.id === data.sessionUserId) ?? null;
 }
 
-function heldPoints(cart: CartLine[]): number {
-  return cart.reduce((sum, line) => {
+function heldPoints(cart: CartLine[], cashBack: CashBack | null): number {
+  const fromItems = cart.reduce((sum, line) => {
     if (!line.rewardId) return sum;
     const reward = rewards.find((entry) => entry.id === line.rewardId);
     return sum + (reward?.points ?? 0) * line.quantity;
   }, 0);
+  return fromItems + (cashBack?.points ?? 0);
 }
 
 function isPersisted(value: unknown): value is Persisted {
@@ -195,7 +201,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       ? { id: userRecord.id, name: userRecord.name, email: userRecord.email }
       : null;
     const points = userRecord?.points ?? 0;
-    const onHold = heldPoints(data.cart);
+    const onHold = heldPoints(data.cart, data.cashBack);
 
     const signUp = async (name: string, email: string, password: string): Promise<ActionResult> => {
       const cleanName = name.trim();
@@ -240,6 +246,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           guestFavorites: [],
           guestOrders: [],
           cart: stripRewards(prev.cart),
+          cashBack: null,
         };
       });
       if (!saved) return { ok: false, message: "That email already has an account on this phone." };
@@ -268,6 +275,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ),
         guestFavorites: [],
         cart: stripRewards(prev.cart),
+        cashBack: null,
       }));
       showToast(`Hi, ${existing.name.split(" ")[0]}`);
       return { ok: true };
@@ -275,7 +283,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const signOut = () => {
       const hadReward = dataRef.current.cart.some((line) => line.rewardId);
-      setData((prev) => ({ ...prev, sessionUserId: null, cart: stripRewards(prev.cart) }));
+      setData((prev) => ({ ...prev, sessionUserId: null, cart: stripRewards(prev.cart), cashBack: null }));
       showToast(hadReward ? "Signed out. Reward items were taken out of the cart." : "Signed out");
     };
 
@@ -291,7 +299,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       orders: userRecord?.orders ?? data.guestOrders,
       cart: data.cart,
       cartCount: data.cart.reduce((sum, line) => sum + line.quantity, 0),
-      quote: quoteCart(data.cart, data.fulfillment),
+      quote: quoteCart(data.cart, data.fulfillment, data.cashBack?.cents ?? 0),
+      cashBack: data.cashBack,
+      clearCashBack: () => setData((prev) => ({ ...prev, cashBack: null })),
       fulfillment: data.fulfillment,
       timeMode: data.timeMode,
       scheduledSlot: data.scheduledSlot,
@@ -342,7 +352,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (line.rewardId) {
           const reward = rewards.find((entry) => entry.id === line.rewardId);
           const userNow = currentUser(prev);
-          const others = heldPoints(prev.cart.filter((entry) => entry.lineId !== lineId));
+          const others = heldPoints(
+            prev.cart.filter((entry) => entry.lineId !== lineId),
+            prev.cashBack,
+          );
           const cost = (reward?.points ?? 0) * nextQty;
           if (!userNow || userNow.points < others + cost) {
             showToast("Not enough points for another one.");
@@ -362,14 +375,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const signedIn = currentUser(prev);
         if (!signedIn) return { ok: false, message: "Sign in to redeem points." };
         const reward = rewards.find((entry) => entry.id === rewardId);
-        if (!reward || !reward.itemIds.includes(itemId)) {
+        if (!reward) return { ok: false, message: "That reward is not on the list." };
+        if (reward.cashBackCents) {
+          if (reward.cashBackCents > MAX_CASH_BACK_CENTS) {
+            return { ok: false, message: "Cash back stops at $20 off." };
+          }
+          const foodCents = prev.cart.reduce((sum, line) => sum + line.unitPriceCents * line.quantity, 0);
+          if (foodCents < reward.cashBackCents) {
+            return { ok: false, message: "Add more food before using this cash back." };
+          }
+          const available =
+            signedIn.points - heldPoints(prev.cart, prev.cashBack) + (prev.cashBack?.points ?? 0);
+          if (available < reward.points) return { ok: false, message: "Not enough points yet." };
+          setData((current) => ({
+            ...current,
+            cashBack: {
+              rewardId: reward.id,
+              name: reward.name,
+              cents: reward.cashBackCents ?? 0,
+              points: reward.points,
+            },
+          }));
+          showToast(`${reward.name} applied to your order`);
+          return { ok: true };
+        }
+        if (!itemId || !reward.itemIds.includes(itemId)) {
           return { ok: false, message: "That reward is not on the list." };
         }
         const item = getItem(itemId);
         if (!item || item.orderable === false) {
           return { ok: false, message: "That item is not orderable." };
         }
-        if (signedIn.points - heldPoints(prev.cart) < reward.points) {
+        if (signedIn.points - heldPoints(prev.cart, prev.cashBack) < reward.points) {
           return { ok: false, message: "Not enough points yet." };
         }
         const sizeId = reward.sizeId ?? item.sizes?.[0]?.id;
@@ -386,6 +423,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       placeOrder: async (input) => {
         const prev = dataRef.current;
         if (prev.cart.length === 0) return { ok: false, message: "Your cart is empty." };
+        const foodCents = prev.cart.reduce((sum, line) => sum + line.unitPriceCents * line.quantity, 0);
+        if (prev.cashBack && foodCents < prev.cashBack.cents) {
+          return {
+            ok: false,
+            message: `Add more food to use ${prev.cashBack.name}, or remove the cash back.`,
+          };
+        }
         const contactName = input.contactName.trim();
         const phoneDigits = input.contactPhone.replace(/\D/g, "");
         if (contactName.length < 2) return { ok: false, message: "Enter the name for the order." };
@@ -406,9 +450,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
           }
         }
         const signedIn = currentUser(prev);
-        const quote = quoteCart(prev.cart, prev.fulfillment);
-        const redeemed = heldPoints(prev.cart);
-        if (!signedIn && prev.cart.some((line) => line.rewardId)) {
+        const quote = quoteCart(prev.cart, prev.fulfillment, prev.cashBack?.cents ?? 0);
+        const redeemed = heldPoints(prev.cart, prev.cashBack);
+        if (!signedIn && (prev.cart.some((line) => line.rewardId) || prev.cashBack)) {
           return { ok: false, message: "Sign in to use rewards." };
         }
         if (signedIn && redeemed > signedIn.points) {
@@ -441,6 +485,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
               balanceAfter: pointsBalance,
             });
           }
+          if (prev.cashBack) {
+            const delta = -prev.cashBack.points;
+            pointsBalance += delta;
+            historyAdds.push({
+              id: makeId("pts"),
+              at: now,
+              label: prev.cashBack.name,
+              delta,
+              balanceAfter: pointsBalance,
+            });
+          }
           if (quote.pointsToEarn > 0) {
             pointsBalance += quote.pointsToEarn;
             historyAdds.push({
@@ -468,6 +523,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           kitchenNote: input.kitchenNote.trim() || undefined,
           foodMenuCents: quote.foodMenuCents,
           rewardSavingsCents: quote.rewardSavingsCents,
+          cashBackCents: quote.cashBackCents,
           foodChargeCents: quote.foodChargeCents,
           deliveryFeeCents: quote.deliveryFeeCents,
           taxCents: quote.taxCents,
@@ -488,6 +544,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             return {
               ...current,
               cart: [],
+              cashBack: null,
               users: current.users.map((entry) =>
                 entry.id === active.id
                   ? {
@@ -500,7 +557,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
               ),
             };
           }
-          return { ...current, cart: [], guestOrders: [order, ...current.guestOrders] };
+          return { ...current, cart: [], cashBack: null, guestOrders: [order, ...current.guestOrders] };
         });
         return { ok: true, orderId: order.id };
       },

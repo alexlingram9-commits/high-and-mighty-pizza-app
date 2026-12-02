@@ -65,6 +65,12 @@ export default function OrderScreen() {
             <AppText variant="price">{line.unitPriceCents === 0 ? "Free" : formatMoney(line.unitPriceCents * line.quantity)}</AppText>
           </View>
         ))}
+        {(order.cashBackCents ?? 0) > 0 ? (
+          <View style={styles.line}>
+            <AppText variant="body">Cash back</AppText>
+            <AppText variant="price">-{formatMoney(order.cashBackCents ?? 0)}</AppText>
+          </View>
+        ) : null}
         <View style={styles.rule} />
         <View style={styles.line}>
           <AppText variant="heading">Total</AppText>

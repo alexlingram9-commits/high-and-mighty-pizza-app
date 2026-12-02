@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getItem, items } from "../data/menu.ts";
-import { rewards } from "../data/rewards.ts";
+import { MAX_CASH_BACK_CENTS, rewards } from "../data/rewards.ts";
 import { store } from "../data/store.ts";
 import { holidayName, hoursLabel, isOpen, thanksgivingDay, upcomingSlots } from "./hours.ts";
 import { DEMO_READY_AFTER_MS, orderStatus } from "./orders.ts";
@@ -111,6 +111,31 @@ test("Gilroy hours follow Pacific time and holiday closures", () => {
   assert.ok(slots.length > 0);
   assert.ok(slots.every((slot) => new Date(slot.iso).getTime() >= openAfternoon.getTime()));
   assert.match(slots[0].label, /^Today/);
+});
+
+test("cash back is $1 per 1000 points and never more than $20", () => {
+  const cash = rewards.filter((reward) => reward.cashBackCents);
+  assert.ok(cash.length >= 1);
+  for (const reward of cash) {
+    assert.ok((reward.cashBackCents ?? 0) <= MAX_CASH_BACK_CENTS);
+    assert.equal(reward.points, ((reward.cashBackCents ?? 0) / 100) * 1000);
+  }
+  const twenty = rewards.find((reward) => reward.id === "cash-20");
+  assert.equal(twenty?.cashBackCents, 2000);
+  assert.equal(twenty?.points, 20000);
+  const item = getItem("pepperoni");
+  assert.ok(item);
+  const line = { ...buildLine(item, { selections: defaultSelections(item), quantity: 1 }), lineId: "cash" };
+  const full = quoteCart([line], "pickup", 2000);
+  assert.equal(full.cashBackCents, 2000);
+  assert.equal(full.foodChargeCents, 0);
+  assert.equal(full.taxCents, 0);
+  const tooBig = quoteCart(
+    [{ ...line, unitPriceCents: 500, compareAtCents: 500 }],
+    "pickup",
+    5000,
+  );
+  assert.equal(tooBig.cashBackCents, 500);
 });
 
 test("order status follows the demo clock", () => {

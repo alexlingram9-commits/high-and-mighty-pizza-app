@@ -10,7 +10,7 @@ export default function Root({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <title>High & Mighty Pizza Joint</title>
         <ScrollViewStyleReset />
-        <style dangerouslySetInnerHTML={{ __html: "body { background-color: #E7D3BC; }" }} />
+        <style dangerouslySetInnerHTML={{ __html: "body { background-color: #361206; }" }} />
       </head>
       <body>{children}</body>
     </html>
